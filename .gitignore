@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.env
+chroma_db/
+kb_store.json
+execution_results.json
+supervisor_decisions.json
+*.log
+.DS_Store
