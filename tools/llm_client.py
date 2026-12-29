@@ -15,7 +15,7 @@ SYSTEM_PROMPT = (
     "no markdown fences, just the JSON object."
 )
 
-DEFAULT_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+DEFAULT_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 
 
 def _call_groq(user_prompt: str) -> str | None:
