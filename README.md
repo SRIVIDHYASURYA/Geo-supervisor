@@ -21,6 +21,8 @@ geo-supervisor/
 │   ├── simulate.py
 │   └── llm_client.py        # shared Groq LLM helper w/ heuristic fallback
 ├── supervisor_agent.py      # routes raw headlines -> decisions
+├── llm_router.py            # LLM picks the tool via Groq tool calling
+├── evaluate.py              # compares LLM and keyword routing
 ├── interpret_output.py      # dispatches decisions -> tool calls -> audit log
 ├── headlines.json           # sample input
 ├── requirements.txt
@@ -42,9 +44,10 @@ heuristic fallback):
 export GROQ_API_KEY=your_key_here
 ```
 
-Without a key, `brief_interrogate` and `simulate` fall back to a deterministic
-keyword-based generator, and `update_kb` falls back to a local `kb_store.json`
-file if ChromaDB isn't available — so the pipeline runs out of the box.
+Without a key, routing uses keyword rules, `brief_interrogate` and `simulate`
+fall back to a deterministic keyword-based generator, and `update_kb` falls back
+to a local `kb_store.json` file if ChromaDB isn't available — so the pipeline
+runs out of the box.
 
 ## Run
 
@@ -55,11 +58,15 @@ python interpret_output.py     # supervisor_decisions.json -> execution_results.
 
 Check `execution_results.json` for the full audit trail.
 
-## Customizing routing
+## Routing
 
-`supervisor_agent.py`'s `decide()` function is a simple keyword heuristic.
-Swap it for an LLM call if you want the supervisor's routing decision itself
-to be model-driven.
+`llm_router.py` asks an LLM (`openai/gpt-oss-120b` on Groq) to pick one of the
+four tools using tool calling. If the call fails, the keyword rules in
+`decide()` (in `supervisor_agent.py`) are used instead. Each decision records
+which one was used in `routed_by`.
+
+Run `python evaluate.py` to compare LLM and keyword routing on a small
+labelled set.
 
 ## Notes
 
