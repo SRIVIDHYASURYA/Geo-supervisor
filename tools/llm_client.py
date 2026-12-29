@@ -36,7 +36,8 @@ def _call_groq(user_prompt: str) -> str | None:
             temperature=0.3,
         )
         return response.choices[0].message.content
-    except Exception:
+    except Exception as exc:
+        print(f"Groq call failed: {exc}")
         return None
 
 
