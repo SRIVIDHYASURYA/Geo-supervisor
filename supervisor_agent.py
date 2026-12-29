@@ -12,6 +12,7 @@ routing logic itself to be model-driven rather than heuristic.
 
 import json
 import os
+from llm_router import route
 
 HEADLINES_PATH = os.path.join(os.path.dirname(__file__), "headlines.json")
 DECISIONS_PATH = os.path.join(os.path.dirname(__file__), "supervisor_decisions.json")
