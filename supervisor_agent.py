@@ -52,9 +52,9 @@ def run(headlines_path: str = HEADLINES_PATH, decisions_path: str = DECISIONS_PA
     for item in headlines:
         headline = item["headline"]
         context = item.get("context", "")
-        decision = decide(headline, context)
-        decisions.append({"headline": headline, "context": context, "decision": decision})
-
+                decision, routed_by = route(headline, context, decide)
+        decisions.append({"headline": headline, "context": context, "decision": decision, "routed_by": routed_by})
+    
     with open(decisions_path, "w", encoding="utf-8") as f:
         json.dump(decisions, f, indent=2)
 
